@@ -1,3 +1,3 @@
 Welcome to the wsmoak wiki!
 
-[React Hooks]
+[[React Hooks]]
