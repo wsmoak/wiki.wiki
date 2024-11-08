@@ -5,3 +5,5 @@ Welcome to the wsmoak wiki!
 [[Cooking Blog]]
 
 [[OpenTelemetry]]
+
+[[Django]]
