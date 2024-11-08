@@ -1,3 +1,7 @@
+Latest docs for live_server https://pytest-django.readthedocs.io/en/latest/helpers.html#live-server say "using live_server or django_db_reset_sequences will also trigger transactional database access"
+
+https://pytest-django.readthedocs.io/en/latest/helpers.html#transactional-db
+
 https://github.com/pytest-dev/pytest-django/blob/main/pytest_django/fixtures.py
 
     lines 549-554
