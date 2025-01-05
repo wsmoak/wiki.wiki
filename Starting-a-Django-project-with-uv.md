@@ -1,0 +1,32 @@
+```bash
+mkdir deleteme-django-example
+cd deleteme-django-example
+uv venv --prompt tutorial 
+source .venv/bin/activate
+uv init . 
+rm hello.py
+uv add django
+uv run django-admin startproject config .
+git init . && git add . && git commit -m "Initial commit of generated Django project"
+mkdir -p apps/polls
+uv run python manage.py startapp polls apps/polls
+git add . && git commit -m "Add the generated Polls app to the Django project."
+```
+
+`uv venv` will use the directory name as the prompt by default which can get quite long and duplicative, so specify a shorter descriptive prompt.
+
+Use `config` for the main directory that hold settings.py to avoid the mysite/mysite/settings.py structure from the tutorial.  This is the Django project configuration directory.
+
+Make an 'apps' subdirectory for the apps.
+
+Strangely, `manage.py startapp stuff` will *create* the stuff directory, but `manage.py startapp something apps` complains.  If you want to put the app somewhere else, you have to pre-create the directory. The correct incantation is:
+
+
+```bash
+mkdir -p apps/blah
+uv run python manage.py startapp blah apps/blah
+```
+
+### References
+- https://david.guillot.me/en/posts/tech/proposal-for-a-django-project-template/
+- https://blog.pecar.me/uv-with-django
