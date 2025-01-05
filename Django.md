@@ -1,3 +1,3 @@
 [[pytest-django]]
 
-[[Starting a Django Project with uv]]
+[[Starting a Django project with uv]]
