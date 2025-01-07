@@ -7,7 +7,8 @@ uv init .
 rm hello.py
 uv add django
 uv run django-admin startproject config .
-git init . && git add . && git commit -m "Initial commit of generated Django project"
+git init .
+git add . && git commit -m "Initial commit of generated Django project"
 mkdir -p apps/polls
 uv run python manage.py startapp polls apps/polls
 git add . && git commit -m "Add the generated Polls app to the Django project."
