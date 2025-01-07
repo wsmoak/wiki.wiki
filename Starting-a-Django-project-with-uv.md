@@ -27,6 +27,32 @@ mkdir -p apps/blah
 uv run python manage.py startapp blah apps/blah
 ```
 
+### Result
+The generated project structure is
+```
+.
+├── README.md
+├── apps
+│   └── polls
+│       ├── __init__.py
+│       ├── admin.py
+│       ├── apps.py
+│       ├── migrations
+│       │   └── __init__.py
+│       ├── models.py
+│       ├── tests.py
+│       └── views.py
+├── config
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── manage.py
+├── pyproject.toml
+└── uv.lock
+```
+
 ### References
 - https://david.guillot.me/en/posts/tech/proposal-for-a-django-project-template/
 - https://blog.pecar.me/uv-with-django
