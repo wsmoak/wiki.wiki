@@ -5,9 +5,11 @@ uv venv --prompt tutorial
 source .venv/bin/activate
 uv init . 
 rm hello.py
-uv add django
-uv run django-admin startproject config .
 git init .
+git add . && git commit -m "Initial commit of project initiated with uv (minus hello.py)"
+uv add django
+git add . && git commit -m "Add dependencies"
+uv run django-admin startproject config .
 git add . && git commit -m "Initial commit of generated Django project"
 mkdir -p apps/polls
 uv run python manage.py startapp polls apps/polls
