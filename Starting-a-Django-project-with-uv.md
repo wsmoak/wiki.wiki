@@ -5,7 +5,6 @@ uv venv --prompt tutorial
 source .venv/bin/activate
 uv init . 
 rm hello.py
-git init .
 git add . && git commit -m "Initial commit of project initiated with uv (minus hello.py)"
 uv add django
 git add . && git commit -m "Add dependencies"
@@ -15,6 +14,7 @@ mkdir -p apps/polls
 uv run python manage.py startapp polls apps/polls
 git add . && git commit -m "Add the generated Polls app to the Django project."
 ```
+`uv init` also initializes a git repository and adds .gitignore, so you don't need to run `git init .` separately.
 
 `uv venv` will use the directory name as the prompt by default which can get quite long and duplicative, so specify a shorter descriptive prompt.
 
