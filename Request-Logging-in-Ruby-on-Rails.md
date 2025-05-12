@@ -1,4 +1,8 @@
 
+`ActionController::Instrumentation`
+
+`ActiveSupport::Notifications.subscribe`
+
 
 ### References
 * https://gist.github.com/kyamaguchi/4231083
