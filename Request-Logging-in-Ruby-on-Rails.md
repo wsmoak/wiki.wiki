@@ -3,6 +3,7 @@
 
 `ActiveSupport::Notifications.subscribe`
 
+https://api.rubyonrails.org/classes/ActiveSupport/Notifications.html
 
 ### References
 * https://gist.github.com/kyamaguchi/4231083
