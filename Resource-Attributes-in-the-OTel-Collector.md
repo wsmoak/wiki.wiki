@@ -1,0 +1,93 @@
+In a multi-tenant Rails app, I would like for the tenant id to be a resource attribute rather than just a plain attribute.  
+
+(As I understand it, Loki cannot turn plain attributes into indexed labels, it can only do so for resource attributes.) 
+
+I attempted to 'lift' the attribute (`fruit` in this case in my example app) up to the resource level using a transform processor:
+
+```
+processors:
+  batch: {}
+  transform:
+    error_mode: propagate
+    log_statements:
+    - context: log
+      statements:
+        - set(resource.attributes["fruit"], attributes["fruit"])
+```
+
+However... this results in many log lines having the *wrong* value for the resource attribute.
+
+I turned on debug logging for the OTel Collector and (after making three requests to the app) I see this:
+
+```
+2025-07-04T20:50:54.423Z	info	Logs	{"resource": {"service.instance.id": "f32d9e62-9cc1-4ab6-b48b-7814eca4490f", "service.name": "otelcol-contrib", "service.version": "0.129.0"}, "otelcol.component.id": "debug/logs", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 1, "log records": 3}
+2025-07-04T20:50:54.425Z	info	ResourceLog #0
+Resource SchemaURL: 
+Resource attributes:
+     -> service.name: Str(from_envar)
+     -> process.pid: Int(49856)
+     -> process.command: Str(bin/rails)
+     -> process.runtime.name: Str(ruby)
+     -> process.runtime.version: Str(3.2.2)
+     -> process.runtime.description: Str(ruby 3.2.2 (2023-03-30 revision e51014f9c0) [arm64-darwin22])
+     -> telemetry.sdk.name: Str(opentelemetry)
+     -> telemetry.sdk.language: Str(ruby)
+     -> telemetry.sdk.version: Str(1.8.0)
+     -> deployment.environment: Str(development)
+     -> k8s.namespace.name: Str()
+     -> fruit: Str(peach)
+ScopeLogs #0
+ScopeLogs SchemaURL: 
+InstrumentationScope rails_otel_demo 1.0.0
+LogRecord #0
+ObservedTimestamp: 2025-07-04 20:50:53.730338 +0000 UTC
+Timestamp: 2025-07-04 20:50:53.730332 +0000 UTC
+SeverityText: INFO
+SeverityNumber: Unspecified(0)
+Body: Str(Fagus grandifolia)
+Attributes:
+     -> acorns: Bool(false)
+     -> foo: Str(bar)
+     -> customer_id: Int(12345)
+     -> fruit: Str(apple)
+     -> abcdefg: Str(20250704-1413)
+Trace ID: d38f4896efffff519ad5fe883ec048d4
+Span ID: 90c5c7209b69ec06
+Flags: 1
+LogRecord #1
+ObservedTimestamp: 2025-07-04 20:50:53.760268 +0000 UTC
+Timestamp: 2025-07-04 20:50:53.760267 +0000 UTC
+SeverityText: INFO
+SeverityNumber: Unspecified(0)
+Body: Str(Fagus grandifolia)
+Attributes:
+     -> acorns: Bool(false)
+     -> foo: Str(bar)
+     -> customer_id: Int(12345)
+     -> fruit: Str(apple)
+     -> abcdefg: Str(20250704-1413)
+Trace ID: 3406a8ca42f029eefad1a516b0c71cbc
+Span ID: 7c621ba598199805
+Flags: 1
+LogRecord #2
+ObservedTimestamp: 2025-07-04 20:50:53.761071 +0000 UTC
+Timestamp: 2025-07-04 20:50:53.76107 +0000 UTC
+SeverityText: INFO
+SeverityNumber: Unspecified(0)
+Body: Str(Fagus grandifolia)
+Attributes:
+     -> acorns: Bool(false)
+     -> foo: Str(bar)
+     -> customer_id: Int(12345)
+     -> fruit: Str(peach)
+     -> abcdefg: Str(20250704-1413)
+Trace ID: 8aa2a8366b04de6b6d0c34e59ed626c4
+Span ID: 8bf183d21067fd87
+Flags: 1
+	{"resource": {"service.instance.id": "f32d9e62-9cc1-4ab6-b48b-7814eca4490f", "service.name": "otelcol-contrib", "service.version": "0.129.0"}, "otelcol.component.id": "debug/logs", "otelcol.component.kind": "exporter", "otelcol.signal": "logs"}
+```
+
+### Questions
+
+1. How is this related to the batching in the OTel Ruby SDK which uses a BatchLogRecordProcessor by default, and/or the batch processor in the OTel Collector itself? I see that there is one `ResourceLog` with three `LogRecord`s.
+
