@@ -91,3 +91,102 @@ Flags: 1
 
 1. How is this related to the batching in the OTel Ruby SDK which uses a BatchLogRecordProcessor by default, and/or the batch processor in the OTel Collector itself? I see that there is one `ResourceLog` with three `LogRecord`s.
 
+## Solution
+
+Use the `groupbyattrs` processor instead.
+
+```
+processors:
+  batch: {}
+  groupbyattrs:
+    keys:
+      - fruit
+```
+
+Then the result of sending three logs with `fruit` and `original_fruit` attributes set to either apple or peach is the following:
+
+```
+2025-07-05T00:01:06.261Z	info	Logs	{"resource": {"service.instance.id": "fca81eb0-98e1-478d-9925-6b49f940f529", "service.name": "otelcol-contrib", "service.version": "0.129.0"}, "otelcol.component.id": "debug/logs", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 2, "log records": 3}
+2025-07-05T00:01:06.262Z	info	ResourceLog #0
+Resource SchemaURL: 
+Resource attributes:
+     -> service.name: Str(from_envar)
+     -> process.pid: Int(43554)
+     -> process.command: Str(bin/rails)
+     -> process.runtime.name: Str(ruby)
+     -> process.runtime.version: Str(3.2.2)
+     -> process.runtime.description: Str(ruby 3.2.2 (2023-03-30 revision e51014f9c0) [arm64-darwin22])
+     -> telemetry.sdk.name: Str(opentelemetry)
+     -> telemetry.sdk.language: Str(ruby)
+     -> telemetry.sdk.version: Str(1.8.0)
+     -> deployment.environment: Str(development)
+     -> k8s.namespace.name: Str()
+     -> fruit: Str(peach)
+ScopeLogs #0
+ScopeLogs SchemaURL: 
+InstrumentationScope rails_otel_demo 1.0.0
+LogRecord #0
+ObservedTimestamp: 2025-07-05 00:01:05.408132 +0000 UTC
+Timestamp: 2025-07-05 00:01:05.40813 +0000 UTC
+SeverityText: INFO
+SeverityNumber: Unspecified(0)
+Body: Str(Some log message)
+Attributes:
+     -> acorns: Bool(true)
+     -> foo: Str(bar)
+     -> customer_id: Int(6917)
+     -> original_fruit: Str(peach)
+     -> abcdefg: Str(20250704-1956)
+Trace ID: 
+Span ID: 
+Flags: 0
+ResourceLog #1
+Resource SchemaURL: 
+Resource attributes:
+     -> service.name: Str(from_envar)
+     -> process.pid: Int(43554)
+     -> process.command: Str(bin/rails)
+     -> process.runtime.name: Str(ruby)
+     -> process.runtime.version: Str(3.2.2)
+     -> process.runtime.description: Str(ruby 3.2.2 (2023-03-30 revision e51014f9c0) [arm64-darwin22])
+     -> telemetry.sdk.name: Str(opentelemetry)
+     -> telemetry.sdk.language: Str(ruby)
+     -> telemetry.sdk.version: Str(1.8.0)
+     -> deployment.environment: Str(development)
+     -> k8s.namespace.name: Str()
+     -> fruit: Str(apple)
+ScopeLogs #0
+ScopeLogs SchemaURL: 
+InstrumentationScope rails_otel_demo 1.0.0
+LogRecord #0
+ObservedTimestamp: 2025-07-05 00:01:05.440402 +0000 UTC
+Timestamp: 2025-07-05 00:01:05.440401 +0000 UTC
+SeverityText: INFO
+SeverityNumber: Unspecified(0)
+Body: Str(Some log message)
+Attributes:
+     -> acorns: Bool(true)
+     -> foo: Str(bar)
+     -> customer_id: Int(9364)
+     -> original_fruit: Str(apple)
+     -> abcdefg: Str(20250704-1956)
+Trace ID: 
+Span ID: 
+Flags: 0
+LogRecord #1
+ObservedTimestamp: 2025-07-05 00:01:05.440615 +0000 UTC
+Timestamp: 2025-07-05 00:01:05.440615 +0000 UTC
+SeverityText: INFO
+SeverityNumber: Unspecified(0)
+Body: Str(Some log message)
+Attributes:
+     -> acorns: Bool(true)
+     -> foo: Str(bar)
+     -> customer_id: Int(9170)
+     -> original_fruit: Str(apple)
+     -> abcdefg: Str(20250704-1956)
+Trace ID: 
+Span ID: 
+Flags: 0
+	{"resource": {"service.instance.id": "fca81eb0-98e1-478d-9925-6b49f940f529", "service.name": "otelcol-contrib", "service.version": "0.129.0"}, "otelcol.component.id": "debug/logs", "otelcol.component.kind": "exporter", "otelcol.signal": "logs"}
+```
