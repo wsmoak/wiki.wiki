@@ -198,4 +198,6 @@ Flags: 0
 Now the batch is split into two `ResourceLog`s based on the value of the fruit attribute, which has been removed from the `LogRecord`s and moved up to a Resource Attribute.
 
 To verify that it's working reformat the log line in Loki with:
-`{deployment_environment="development"} | line_format `{{if ne .fruit .original_fruit}}BAD{{else}}OK {{end}} {{.fruit}} {{.original_fruit}}`
+```
+{deployment_environment="development"} | line_format `{{if ne .fruit .original_fruit}}BAD{{else}}OK {{end}} {{.fruit}} {{.original_fruit}}
+```
