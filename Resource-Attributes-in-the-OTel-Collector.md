@@ -192,3 +192,5 @@ Span ID:
 Flags: 0
 	{"resource": {"service.instance.id": "fca81eb0-98e1-478d-9925-6b49f940f529", "service.name": "otelcol-contrib", "service.version": "0.129.0"}, "otelcol.component.id": "debug/logs", "otelcol.component.kind": "exporter", "otelcol.signal": "logs"}
 ```
+
+Now the batch is split into two `ResourceLog`s based on the value of the fruit attribute, which has been removed from the `LogRecord`s and moved up to a Resource Attribute.
