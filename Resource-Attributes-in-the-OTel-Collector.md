@@ -107,6 +107,15 @@ processors:
       - fruit
 ```
 
+Be sure to also include it in the pipeline:
+```
+service:
+  pipelines:
+    logs:
+      ...
+      processors: [groupbyattrs, batch]
+```
+
 Then the result of sending three logs with `fruit` and `original_fruit` attributes set to either apple or peach is the following:
 
 ```
