@@ -87,9 +87,11 @@ Flags: 1
 	{"resource": {"service.instance.id": "f32d9e62-9cc1-4ab6-b48b-7814eca4490f", "service.name": "otelcol-contrib", "service.version": "0.129.0"}, "otelcol.component.id": "debug/logs", "otelcol.component.kind": "exporter", "otelcol.signal": "logs"}
 ```
 
+The processor is working on each log record, and the last one wins as far as setting the resource attribute.
+
 ### Questions
 
-1. How is this related to the batching in the OTel Ruby SDK which uses a BatchLogRecordProcessor by default, and/or the batch processor in the OTel Collector itself? I see that there is one `ResourceLog` with three `LogRecord`s.
+1. How is this related to the batching in the OTel Ruby SDK which uses a BatchLogRecordProcessor by default, and/or the batch processor in the OTel Collector itself? I see that there is one `ResourceLog` with three `LogRecord`s here.
 
 ## Solution
 
