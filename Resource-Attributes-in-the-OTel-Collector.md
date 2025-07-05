@@ -95,7 +95,9 @@ The processor is working on each log record, and the last one wins as far as set
 
 ## Solution
 
-Use the `groupbyattrs` processor instead.
+Use the Group By Attributes processor processor instead.
+
+https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/groupbyattrsprocessor
 
 ```
 processors:
@@ -194,3 +196,6 @@ Flags: 0
 ```
 
 Now the batch is split into two `ResourceLog`s based on the value of the fruit attribute, which has been removed from the `LogRecord`s and moved up to a Resource Attribute.
+
+To verify that it's working reformat the log line in Loki with:
+`{deployment_environment="development"} | line_format `{{if ne .fruit .original_fruit}}BAD{{else}}OK {{end}} {{.fruit}} {{.original_fruit}}`
