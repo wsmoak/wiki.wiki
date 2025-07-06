@@ -93,6 +93,26 @@ The processor is working on each log record, and the last one wins as far as set
 
 1. How is this related to the batching in the OTel Ruby SDK which uses a BatchLogRecordProcessor by default, and/or the batch processor in the OTel Collector itself? I see that there is one `ResourceLog` with three `LogRecord`s here.
 
+### Further Debugging
+
+Sending 300 requests to the application results in logs from the OTel Ruby SDK saying:
+
+```
+D, [2025-07-06T08:19:34.226049 #55700] DEBUG -- : Successfully exported 73 log records
+D, [2025-07-06T08:19:35.238706 #55700] DEBUG -- : Successfully exported 227 log records
+```
+
+and then debug logs from the OTel Collector show:
+
+```
+2025-07-06T12:19:34.233Z	info	Logs	{"resource": {"service.instance.id": "5b1544e8-89cb-483a-be58-1e7bbef8b6f4", "service.name": "otelcol-contrib", "service.version": "0.129.0"}, "otelcol.component.id": "debug/logs", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 4, "log records": 73}
+...
+2025-07-06T12:19:35.244Z	info	Logs	{"resource": {"service.instance.id": "5b1544e8-89cb-483a-be58-1e7bbef8b6f4", "service.name": "otelcol-contrib", "service.version": "0.129.0"}, "otelcol.component.id": "debug/logs", "otelcol.component.kind": "exporter", "otelcol.signal": "logs", "resource logs": 4, "log records": 227}
+...
+```
+
+So we can see that the batch (?) of log records from the OTel SDK is still kept together  when it is sent to the debug/logs exporter, but it is split up into multiple resource logs.
+
 ## Solution
 
 Use the Group By Attributes processor processor instead.
