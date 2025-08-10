@@ -86,3 +86,5 @@ StartTimestamp: 2025-08-09 10:56:24.678030087 +0000 UTC
 Timestamp: 2025-08-09 10:57:24.678513378 +0000 UTC
 Value: 4
 ```
+
+Back to: [[OTel Collector]]
