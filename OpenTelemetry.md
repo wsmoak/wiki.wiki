@@ -1,3 +1,3 @@
 [[OpenTelemetry Ruby SDK]]
 
-[[OpenTelemetry Collector]]
+[[OTel Collector]]
