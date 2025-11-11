@@ -5,3 +5,5 @@ OpenTelemetry Collector
 [[deltatocumulative processor]]
 
 [[k8sattributes processor]]
+
+[[OTel Collector as K8s DaemonSet]]
