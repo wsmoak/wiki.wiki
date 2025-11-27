@@ -47,6 +47,11 @@ uv run python manage.py startapp polls apps/polls
 git add . && git commit -m "Add the generated Polls app to the Django project."
 ```
 
+### Specific Versions
+
+```
+$ uv add django==6.0rc1
+```
 
 ### References
 - https://david.guillot.me/en/posts/tech/proposal-for-a-django-project-template/
