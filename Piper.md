@@ -49,7 +49,9 @@ Password:
 $ piper
 dyld[49487]: Library not loaded: @rpath/libespeak-ng.1.dylib
   Referenced from: <65D01FDC-B71E-3786-8B0D-0BFEEC801633> /Users/wsmoak/.local/bin/piper
-  Reason: tried: '/usr/local/lib/libespeak-ng.1.dylib' (mach-o file, but is an incompatible architecture (have 'arm64', need 'x86_64')), '/usr/lib/libespeak-ng.1.dylib' (no such file, not in dyld cache)
+  Reason: tried: '/usr/local/lib/libespeak-ng.1.dylib' 
+    (mach-o file, but is an incompatible architecture (have 'arm64', need 'x86_64')), 
+    '/usr/lib/libespeak-ng.1.dylib' (no such file, not in dyld cache)
 zsh: abort      piper
 ```
 
