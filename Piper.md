@@ -1,4 +1,4 @@
-The BMAD installation of Piper isn't working on OSX on arm64
+The BMAD + [[AgentVibes]] installation of Piper isn't working on OSX on arm64
 
 It's downloading a file dated 2023 from the archived https://github.com/rhasspy/piper 
 ```
