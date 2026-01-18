@@ -28,7 +28,9 @@ It wouldn't be wrong, but nobody does that.  The solution is easy:
 
 (c) 2026 My Name and Project Name Contributors
 
-The NOTICES.md or CONTRIBUTORS.md file can be used if there are substantial contributions where you need to keep the original author's copyright statement.
+... then there should be a list of the contributors.  In times past this was a NOTICES.md or AUTHORS.md or CONTRIBUTORS.md file for all of those copyright notices (as mentioned in the license text.) Currently it tends to be a hand-wave towards the GitHub Contributors page.
+
+This is important because if you ever wanted to change the license for the project you would have to get permission from ALL of the copyright holders, or else discard their changes and re-write it on your own.
 
 ### References
 
