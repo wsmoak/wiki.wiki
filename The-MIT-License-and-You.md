@@ -16,11 +16,13 @@ And what does it say?  It says
 
 Each of the contributors still holds the copyright on their contribution.
 
-So you cannot incorporate their changes and say it's all (c) 2026 Your Name.
+(Unless they have transferred it to you.  But this seems to require a signed legal document to accomplish.)
+
+So you cannot incorporate their changes and then say it's all (c) 2026 Your Name.
 
 (Well you CAN, and probably no one will say anything, but that's not how it SHOULD work.)
 
-But there are 100+ contributors!  Do you have to list everyone's name at the top of the license file?
+But there are 100+ contributors!  Do I have to list everyone's name at the top of the license file?
 
 It wouldn't be wrong, but nobody does that.  The solution is easy:
 
