@@ -34,4 +34,6 @@ This is important because if you ever wanted to change the license for the proje
 
 ### References
 
-https://www.copyright.gov/title17/92chap2.html talks about Collective Works. Again IANAL, talk to your own lawyer!  Or at least to Claude!
+https://www.copyright.gov/title17/92chap2.html talks about Collective Works. 
+
+Again IANAL, talk to your own lawyer!  Or at least to Claude!
