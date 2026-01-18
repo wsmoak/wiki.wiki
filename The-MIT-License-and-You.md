@@ -24,7 +24,7 @@ So you cannot incorporate their changes and then say it's all (c) 2026 Your Name
 
 But there are 100+ contributors!  Do I have to list everyone's name at the top of the license file?
 
-It wouldn't be wrong, but nobody does that.  The solution is easy:
+It wouldn't be wrong, but nobody does that.  One solution people use is:
 
 (c) 2026 My Name and Project Name Contributors
 
