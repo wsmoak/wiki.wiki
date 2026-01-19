@@ -14,3 +14,7 @@ https://github.com/bmad-code-org/BMAD-METHOD/blob/main/README.md
 
 
 [BMAD vs. Spec Kit vs. OpenSpec: Which AI Coding Methodology is Best?](https://www.youtube.com/watch?v=sGYvGUkerA0)
+
+## Tools
+
+[[BMad Method and Codex]]
