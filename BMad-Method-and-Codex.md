@@ -11,7 +11,7 @@ In `~/bin/.envrc` which will get copied into each project (or you can just commi
 export CODEX_HOME=$PWD/.codex
 ```
 
-In ~/bin/codex_home (which is on your path)
+In `~/bin/codex_home` (which is on your path)
 ```
 #!/bin/bash
 
